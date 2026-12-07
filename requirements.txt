@@ -1,1 +1,7 @@
 ollama
+chromadb
+pydantic>=2,<3
+pytest
+fastapi
+uvicorn[standard]
+httpx

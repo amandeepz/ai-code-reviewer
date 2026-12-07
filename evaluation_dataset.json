@@ -1,0 +1,33 @@
+
+[
+  {
+    "id": "TC001",
+    "name": "Division by zero",
+    "code": "int main() { int a = 10; int b = 0; return a / b; }",
+    "expected_rule": "division by zero"
+  },
+  {
+    "id": "TC002",
+    "name": "Normal division",
+    "code": "int main() { int a = 10; int b = 2; return a / b; }",
+    "expected_rule": null
+  },
+  {
+    "id": "TC003",
+    "name": "Missing standard I/O header",
+    "code": "int main() { printf(\"Hello\"); return 0; }",
+    "expected_rule": "stdio.h"
+  },
+  {
+    "id": "TC004",
+    "name": "Valid standard I/O program",
+    "code": "#include <stdio.h>\nint main() { printf(\"Hello\"); return 0; }",
+    "expected_rule": null
+  },
+  {
+    "id": "TC005",
+    "name": "Division by initialized zero variable",
+    "code": "int main() { int divisor = 0; int value = 20 / divisor; return value; }",
+    "expected_rule": "division by zero"
+  }
+]

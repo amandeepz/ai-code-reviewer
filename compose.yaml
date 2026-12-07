@@ -1,0 +1,31 @@
+
+services:
+
+  api:
+
+    build: .
+
+    container_name: ai-code-reviewer-api
+
+    # Use Docker Desktop host networking
+    network_mode: host
+
+    environment:
+      OLLAMA_HOST: "http://127.0.0.1:11434"
+
+    # Keep ChromaDB data between restarts
+    volumes:
+      - chroma_data:/app/chroma_db
+
+    # Rebuild the knowledge index at startup,
+    # then launch FastAPI.
+    command:
+      - sh
+      - -c
+      - "python -c 'from rag import index_guidelines; index_guidelines()' && uvicorn api:app --host 127.0.0.1 --port 8000"
+
+    restart: unless-stopped
+
+
+volumes:
+  chroma_data:
