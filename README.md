@@ -1,810 +1,810 @@
-# \# AI Code Reviewer
+# AI Code Reviewer
 
-# 
 
-# \[!\[AI Code Reviewer CI](https://github.com/amandeepz/ai-code-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/amandeepz/ai-code-reviewer/actions/workflows/ci.yml)
 
-# !\[Python](https://img.shields.io/badge/Python-3.12-blue)
+[![AI Code Reviewer CI](https://github.com/amandeepz/ai-code-reviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/amandeepz/ai-code-reviewer/actions/workflows/ci.yml)
 
-# !\[FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
 
-# !\[Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
+![FastAPI](https://img.shields.io/badge/FastAPI-REST%20API-009688)
 
-# !\[AI](https://img.shields.io/badge/AI-LLM%20%7C%20RAG-purple)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED)
 
-# 
+![AI](https://img.shields.io/badge/AI-LLM%20%7C%20RAG-purple)
 
-# An AI-powered code review application that combines deterministic rule-based analysis with Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) to identify potential code issues and generate actionable improvement recommendations.
 
-# 
 
-# The application uses locally hosted LLMs through Ollama, semantic search with ChromaDB, structured outputs with Pydantic, and a FastAPI backend.
+An AI-powered code review application that combines deterministic rule-based analysis with Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG) to identify potential code issues and generate actionable improvement recommendations.
 
-# 
 
-# \## Overview
 
-# 
+The application uses locally hosted LLMs through Ollama, semantic search with ChromaDB, structured outputs with Pydantic, and a FastAPI backend.
 
-# Traditional code-review tools often rely on predefined rules and static analysis. This project extends that approach by combining deterministic checks with context-aware AI analysis.
 
-# 
 
-# The system retrieves relevant software engineering guidelines from a knowledge base, supplies the retrieved context to an LLM, and generates structured code-review findings.
+## Overview
 
-# 
 
-# The application is accessible through both a command-line interface (CLI) and REST API.
 
-# 
+Traditional code-review tools often rely on predefined rules and static analysis. This project extends that approach by combining deterministic checks with context-aware AI analysis.
 
-# \## Key Features
 
-# 
 
-# \- \*\*Hybrid Code Analysis:\*\* Combines deterministic rule-based checks with LLM-powered code review.
+The system retrieves relevant software engineering guidelines from a knowledge base, supplies the retrieved context to an LLM, and generates structured code-review findings.
 
-# \- \*\*LLM Integration:\*\* Uses locally hosted Llama 3 through Ollama for code analysis and recommendations.
 
-# \- \*\*Retrieval-Augmented Generation (RAG):\*\* Retrieves relevant coding guidelines before generating review results.
 
-# \- \*\*Semantic Search:\*\* Uses EmbeddingGemma embeddings and ChromaDB for similarity-based document retrieval.
+The application is accessible through both a command-line interface (CLI) and REST API.
 
-# \- \*\*Structured LLM Outputs:\*\* Uses JSON Schema to constrain model responses to a predefined structure.
 
-# \- \*\*Data Validation:\*\* Uses Pydantic to validate generated responses before processing them.
 
-# \- \*\*REST API:\*\* Exposes code-review functionality through FastAPI endpoints.
+## Key Features
 
-# \- \*\*Automated Testing:\*\* Uses Pytest to validate rule-based analysis, API behavior, document processing, and response schemas.
 
-# \- \*\*Containerization:\*\* Packages the backend application using Docker.
 
-# \- \*\*Continuous Integration:\*\* Uses GitHub Actions to automate compilation, testing, evaluation, and Docker image builds.
+\- **Hybrid Code Analysis:** Combines deterministic rule-based checks with LLM-powered code review.
 
-# 
+\- **LLM Integration:** Uses locally hosted Llama 3 through Ollama for code analysis and recommendations.
 
-# \## Architecture
+\- **Retrieval-Augmented Generation (RAG):** Retrieves relevant coding guidelines before generating review results.
 
-# 
+\- **Semantic Search:** Uses EmbeddingGemma embeddings and ChromaDB for similarity-based document retrieval.
 
-# ```mermaid
+\- **Structured LLM Outputs:** Uses JSON Schema to constrain model responses to a predefined structure.
 
-# flowchart TD
+\- **Data Validation:** Uses Pydantic to validate generated responses before processing them.
 
-# &#x20;   A\[Source Code Input] --> B\[CLI / FastAPI]
+\- **REST API:** Exposes code-review functionality through FastAPI endpoints.
 
-# &#x20;   B --> C\[Rule-Based Analysis]
+\- **Automated Testing:** Uses Pytest to validate rule-based analysis, API behavior, document processing, and response schemas.
 
-# &#x20;   B --> D\[RAG Pipeline]
+\- **Containerization:** Packages the backend application using Docker.
 
-# 
+\- **Continuous Integration:** Uses GitHub Actions to automate compilation, testing, evaluation, and Docker image builds.
 
-# &#x20;   D --> E\[EmbeddingGemma]
 
-# &#x20;   E --> F\[ChromaDB Vector Search]
 
-# &#x20;   F --> G\[Retrieved Coding Guidelines]
+## Architecture
 
-# 
 
-# &#x20;   G --> H\[Prompt Construction]
 
-# &#x20;   A --> H
+```mermaid
 
-# &#x20;   H --> I\[Llama 3 via Ollama]
+flowchart TD
 
-# 
+&#x20;   A[Source Code Input] --> B[CLI / FastAPI]
 
-# &#x20;   I --> J\[JSON Schema Constrained Output]
+&#x20;   B --> C[Rule-Based Analysis]
 
-# &#x20;   J --> K\[Pydantic Validation]
+&#x20;   B --> D[RAG Pipeline]
 
-# 
 
-# &#x20;   C --> L\[Final Code Review Report]
 
-# &#x20;   K --> L
+&#x20;   D --> E[EmbeddingGemma]
 
-# 
+&#x20;   E --> F[ChromaDB Vector Search]
 
-# &#x20;   L --> M\[CLI Output / REST API Response]
+&#x20;   F --> G[Retrieved Coding Guidelines]
 
-# ```
 
-# 
 
-# \## Technology Stack
+&#x20;   G --> H[Prompt Construction]
 
-# 
+&#x20;   A --> H
 
-# | Category | Technologies |
+&#x20;   H --> I[Llama 3 via Ollama]
 
-# |---|---|
 
-# | Programming Language | Python 3.12 |
 
-# | LLM | Llama 3 |
+&#x20;   I --> J[JSON Schema Constrained Output]
 
-# | LLM Runtime | Ollama |
+&#x20;   J --> K[Pydantic Validation]
 
-# | Embedding Model | EmbeddingGemma |
 
-# | Vector Database | ChromaDB |
 
-# | AI Architecture | Retrieval-Augmented Generation (RAG) |
+&#x20;   C --> L[Final Code Review Report]
 
-# | Structured Output | JSON Schema, Pydantic |
+&#x20;   K --> L
 
-# | Backend Framework | FastAPI |
 
-# | API Server | Uvicorn |
 
-# | Testing | Pytest |
+&#x20;   L --> M[CLI Output / REST API Response]
 
-# | Containerization | Docker, Docker Compose |
+```
 
-# | CI | GitHub Actions |
 
-# 
 
-# \## RAG Pipeline
+## Technology Stack
 
-# 
 
-# The application uses RAG to provide relevant coding guidelines as additional context during code review.
 
-# 
+| Category | Technologies |
 
-# The pipeline consists of the following stages:
+|---|---|
 
-# 
+| Programming Language | Python 3.12 |
 
-# 1\. \*\*Knowledge Base:\*\* Software engineering and coding guidelines are maintained in Markdown documents.
+| LLM | Llama 3 |
 
-# 2\. \*\*Document Chunking:\*\* Documents are divided into smaller chunks for retrieval.
+| LLM Runtime | Ollama |
 
-# 3\. \*\*Embedding Generation:\*\* EmbeddingGemma converts document chunks into numerical vector representations.
+| Embedding Model | EmbeddingGemma |
 
-# 4\. \*\*Vector Storage:\*\* ChromaDB stores embeddings and associated document information.
+| Vector Database | ChromaDB |
 
-# 5\. \*\*Semantic Retrieval:\*\* The submitted source code is used to construct a retrieval query, and relevant guideline chunks are retrieved.
+| AI Architecture | Retrieval-Augmented Generation (RAG) |
 
-# 6\. \*\*Context-Aware Generation:\*\* Retrieved guidelines are included in the LLM prompt.
+| Structured Output | JSON Schema, Pydantic |
 
-# 7\. \*\*Structured Response:\*\* Llama 3 generates a code-review response following the supplied JSON Schema.
+| Backend Framework | FastAPI |
 
-# 8\. \*\*Validation:\*\* Pydantic validates the generated response before it is formatted into the final report.
+| API Server | Uvicorn |
 
-# 
+| Testing | Pytest |
 
-# \## Code Review Process
+| Containerization | Docker, Docker Compose |
 
-# 
+| CI | GitHub Actions |
 
-# The application uses two complementary analysis approaches.
 
-# 
 
-# \### 1. Deterministic Rule-Based Analysis
+## RAG Pipeline
 
-# 
 
-# Predefined Python checks identify specific code patterns, including:
 
-# 
+The application uses RAG to provide relevant coding guidelines as additional context during code review.
 
-# \- Potential division-by-zero scenarios involving simple zero-initialized variables.
 
-# \- Missing standard I/O headers when `printf` is used.
 
-# 
+The pipeline consists of the following stages:
 
-# \### 2. LLM-Based Analysis
 
-# 
 
-# Llama 3 reviews the submitted code using retrieved coding guidelines and generates findings covering:
+1\. **Knowledge Base:** Software engineering and coding guidelines are maintained in Markdown documents.
 
-# 
+2\. **Document Chunking:** Documents are divided into smaller chunks for retrieval.
 
-# \- Logical errors
+3\. **Embedding Generation:** EmbeddingGemma converts document chunks into numerical vector representations.
 
-# \- Security vulnerabilities
+4\. **Vector Storage:** ChromaDB stores embeddings and associated document information.
 
-# \- Performance concerns
+5\. **Semantic Retrieval:** The submitted source code is used to construct a retrieval query, and relevant guideline chunks are retrieved.
 
-# \- Error-handling problems
+6\. **Context-Aware Generation:** Retrieved guidelines are included in the LLM prompt.
 
-# \- Edge cases
+7\. **Structured Response:** Llama 3 generates a code-review response following the supplied JSON Schema.
 
-# \- Maintainability
+8\. **Validation:** Pydantic validates the generated response before it is formatted into the final report.
 
-# 
 
-# Both result sources are displayed separately in the final report.
 
-# 
+## Code Review Process
 
-# \## REST API
 
-# 
 
-# The application exposes the following endpoints:
+The application uses two complementary analysis approaches.
 
-# 
 
-# | Method | Endpoint | Description |
 
-# |---|---|---|
+### 1. Deterministic Rule-Based Analysis
 
-# | GET | `/health` | Checks API availability |
 
-# | POST | `/review` | Submits source code for review |
 
-# 
+Predefined Python checks identify specific code patterns, including:
 
-# \### Example Request
 
-# 
 
-# ```http
+\- Potential division-by-zero scenarios involving simple zero-initialized variables.
 
-# POST /review
+\- Missing standard I/O headers when `printf` is used.
 
-# Content-Type: application/json
 
-# ```
 
-# 
+### 2. LLM-Based Analysis
 
-# Request body:
 
-# 
 
-# ```json
+Llama 3 reviews the submitted code using retrieved coding guidelines and generates findings covering:
 
-# {
 
-# &#x20; "code": "#include <stdio.h>\\nint main() { int a = 10; int b = 0; printf(\\"%d\\", a / b); return 0; }"
 
-# }
+\- Logical errors
 
-# ```
+\- Security vulnerabilities
 
-# 
+\- Performance concerns
 
-# \### Example Response
+\- Error-handling problems
 
-# 
+\- Edge cases
 
-# ```json
+\- Maintainability
 
-# {
 
-# &#x20; "report": "CODE REVIEW REPORT\\n\\nSUMMARY:\\n1 issue found\\n\\nLLM-IDENTIFIED ISSUES:\\n..."
 
-# }
+Both result sources are displayed separately in the final report.
 
-# ```
 
-# 
 
-# The report contains the summary, LLM-identified findings, and deterministic rule-based findings.
+## REST API
 
-# 
 
-# Interactive API documentation is available through FastAPI Swagger UI at `/docs`.
 
-# 
+The application exposes the following endpoints:
 
-# \## Getting Started
 
-# 
 
-# \### Prerequisites
+| Method | Endpoint | Description |
 
-# 
+|---|---|---|
 
-# \- Python 3.12
+| GET | `/health` | Checks API availability |
 
-# \- Ollama
+| POST | `/review` | Submits source code for review |
 
-# \- Docker Desktop (for containerized execution)
 
-# \- Git
 
-# 
+### Example Request
 
-# \### 1. Clone the Repository
 
-# 
 
-# ```bash
+```http
 
-# git clone https://github.com/amandeepz/ai-code-reviewer.git
+POST /review
 
-# cd ai-code-reviewer
+Content-Type: application/json
 
-# ```
+```
 
-# 
 
-# \### 2. Create a Virtual Environment
 
-# 
+Request body:
 
-# On Windows:
 
-# 
 
-# ```powershell
+```json
 
-# py -3.12 -m venv .venv
+{
 
-# ```
+&#x20; "code": "#include <stdio.h>\\nint main() { int a = 10; int b = 0; printf(\\"%d\\", a / b); return 0; }"
 
-# 
+}
 
-# \### 3. Install Dependencies
+```
 
-# 
 
-# ```powershell
 
-# .\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
+### Example Response
 
-# ```
 
-# 
 
-# \### 4. Download Required Ollama Models
+```json
 
-# 
+{
 
-# ```bash
+&#x20; "report": "CODE REVIEW REPORT\\n\\nSUMMARY:\\n1 issue found\\n\\nLLM-IDENTIFIED ISSUES:\\n..."
 
-# ollama pull llama3
+}
 
-# ollama pull embeddinggemma
+```
 
-# ```
 
-# 
 
-# Ensure the Ollama service is running before using the application.
+The report contains the summary, LLM-identified findings, and deterministic rule-based findings.
 
-# 
 
-# \### 5. Configure Ollama Connection
 
-# 
+Interactive API documentation is available through FastAPI Swagger UI at `/docs`.
 
-# The application uses a shared Ollama client configured through the `OLLAMA\_HOST` environment variable.
 
-# 
 
-# The default local endpoint is:
+## Getting Started
 
-# 
 
-# ```text
 
-# http://127.0.0.1:11434
+### Prerequisites
 
-# ```
 
-# 
 
-# \### 6. Index the Knowledge Base
+\- Python 3.12
 
-# 
+\- Ollama
 
-# ```powershell
+\- Docker Desktop (for containerized execution)
 
-# .\\.venv\\Scripts\\python.exe -c "from rag import index\_guidelines; index\_guidelines()"
+\- Git
 
-# ```
 
-# 
 
-# This generates embeddings and indexes the coding guidelines into ChromaDB.
+### 1. Clone the Repository
 
-# 
 
-# \### 7. Run the CLI Application
 
-# 
+```bash
 
-# ```powershell
+git clone https://github.com/amandeepz/ai-code-reviewer.git
 
-# .\\.venv\\Scripts\\python.exe code\_reviewer.py
+cd ai-code-reviewer
 
-# ```
+```
 
-# 
 
-# Paste source code into the terminal and enter `END` on a new line to finish submitting it.
 
-# 
+### 2. Create a Virtual Environment
 
-# \### 8. Run the REST API
 
-# 
 
-# ```powershell
+On Windows:
 
-# .\\.venv\\Scripts\\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
 
-# ```
 
-# 
+```powershell
 
-# Access the API documentation:
+py -3.12 -m venv .venv
 
-# 
+```
 
-# ```text
 
-# http://127.0.0.1:8000/docs
 
-# ```
+### 3. Install Dependencies
 
-# 
 
-# \## Docker Deployment
 
-# 
+```powershell
 
-# The backend application can be containerized using Docker and Docker Compose.
+.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt
 
-# 
+```
 
-# Ollama and its models remain hosted on the Windows machine, while the Python backend and ChromaDB storage run within the Docker environment.
 
-# 
 
-# \### Prerequisites
+### 4. Download Required Ollama Models
 
-# 
 
-# \- Docker Desktop installed and running.
 
-# \- Docker Desktop host networking enabled.
+```bash
 
-# \- Ollama running on the host with the required models downloaded.
+ollama pull llama3
 
-# 
+ollama pull embeddinggemma
 
-# \### Build and Run
+```
 
-# 
 
-# From the project root directory:
 
-# 
+Ensure the Ollama service is running before using the application.
 
-# ```bash
 
-# docker compose up --build
 
-# ```
+### 5. Configure Ollama Connection
 
-# 
 
-# The container:
 
-# 
+The application uses a shared Ollama client configured through the `OLLAMA_HOST` environment variable.
 
-# 1\. Installs Python dependencies.
 
-# 2\. Initializes and indexes the coding guidelines.
 
-# 3\. Starts the FastAPI application.
+The default local endpoint is:
 
-# 4\. Connects to Ollama using the configured host address.
 
-# 
 
-# \### Access the Application
+```text
 
-# 
+http://127.0.0.1:11434
 
-# Health check:
+```
 
-# 
 
-# ```text
 
-# http://127.0.0.1:8000/health
+### 6. Index the Knowledge Base
 
-# ```
 
-# 
 
-# Swagger documentation:
+```powershell
 
-# 
+.\\.venv\\Scripts\\python.exe -c "from rag import index_guidelines; index_guidelines()"
 
-# ```text
+```
 
-# http://127.0.0.1:8000/docs
 
-# ```
 
-# 
+This generates embeddings and indexes the coding guidelines into ChromaDB.
 
-# \### Stop the Container
 
-# 
 
-# ```bash
+### 7. Run the CLI Application
 
-# docker compose down
 
-# ```
 
-# 
+```powershell
 
-# The ChromaDB named volume persists across normal container restarts and container recreation.
+.\\.venv\\Scripts\\python.exe code_reviewer.py
 
-# 
+```
 
-# To remove the container and its associated persistent volume:
 
-# 
 
-# ```bash
+Paste source code into the terminal and enter `END` on a new line to finish submitting it.
 
-# docker compose down -v
 
-# ```
 
-# 
+### 8. Run the REST API
 
-# \*\*Note:\*\* The Docker Compose configuration uses Docker Desktop host networking for local development. The current networking setup is intended for local development, not direct production deployment.
 
-# 
 
-# \## Automated Testing
+```powershell
 
-# 
+.\\.venv\\Scripts\\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
 
-# The project uses Pytest for automated testing.
+```
 
-# 
 
-# The test suite covers:
 
-# 
+Access the API documentation:
 
-# \- Division-by-zero detection.
 
-# \- Normal division scenarios.
 
-# \- Missing standard I/O header detection.
+```text
 
-# \- Valid header handling.
+http://127.0.0.1:8000/docs
 
-# \- Pydantic schema validation.
+```
 
-# \- Invalid severity rejection.
 
-# \- Empty issue-list handling.
 
-# \- Document chunking.
+## Docker Deployment
 
-# \- API health checks.
 
-# \- Successful API request handling using mocked analysis.
 
-# \- Request validation.
+The backend application can be containerized using Docker and Docker Compose.
 
-# \- API error handling.
 
-# 
 
-# Run the test suite:
+Ollama and its models remain hosted on the Windows machine, while the Python backend and ChromaDB storage run within the Docker environment.
 
-# 
 
-# ```powershell
 
-# .\\.venv\\Scripts\\python.exe -m pytest -v
+### Prerequisites
 
-# ```
 
-# 
 
-# \### Rule-Based Evaluation
+\- Docker Desktop installed and running.
 
-# 
+\- Docker Desktop host networking enabled.
 
-# A separate evaluation dataset is used to assess the deterministic rule engine against predefined expected findings.
+\- Ollama running on the host with the required models downloaded.
 
-# 
 
-# Run:
 
-# 
+### Build and Run
 
-# ```powershell
 
-# .\\.venv\\Scripts\\python.exe evaluate\_rules.py
 
-# ```
+From the project root directory:
 
-# 
 
-# The evaluation script reports:
 
-# 
+```bash
 
-# \- True Positives
+docker compose up --build
 
-# \- False Positives
+```
 
-# \- False Negatives
 
-# \- True Negatives
 
-# \- Precision
+The container:
 
-# \- Recall
 
-# \- Accuracy
 
-# 
+1\. Installs Python dependencies.
 
-# The current evaluation dataset contains five manually curated examples and is intended as an initial functional benchmark, not a measure of production accuracy or LLM quality.
+2\. Initializes and indexes the coding guidelines.
 
-# 
+3\. Starts the FastAPI application.
 
-# \## Continuous Integration
+4\. Connects to Ollama using the configured host address.
 
-# 
 
-# GitHub Actions automates the project's validation workflow on pushes and pull requests targeting the configured branches.
 
-# 
+### Access the Application
 
-# The CI workflow performs:
 
-# 
 
-# 1\. Repository checkout.
+Health check:
 
-# 2\. Python environment setup.
 
-# 3\. Dependency installation.
 
-# 4\. Python module compilation.
+```text
 
-# 5\. Pytest execution.
+http://127.0.0.1:8000/health
 
-# 6\. Rule-based evaluation.
+```
 
-# 7\. Docker image build.
 
-# 
 
-# Workflow configuration:
+Swagger documentation:
 
-# 
 
-# ```text
 
-# .github/workflows/ci.yml
+```text
 
-# ```
+http://127.0.0.1:8000/docs
 
-# 
+```
 
-# \[View GitHub Actions Workflows](https://github.com/amandeepz/ai-code-reviewer/actions)
 
-# 
 
-# \## Project Structure
+### Stop the Container
 
-# 
 
-# ```text
 
-# ai-code-reviewer/
+```bash
 
-# │
+docker compose down
 
-# ├── .github/
+```
 
-# │   └── workflows/
 
-# │       └── ci.yml
 
-# │
+The ChromaDB named volume persists across normal container restarts and container recreation.
 
-# ├── knowledge\_base/
 
-# │   └── coding\_guidelines.md
 
-# │
+To remove the container and its associated persistent volume:
 
-# ├── tests/
 
-# │   ├── test\_api.py
 
-# │   └── test\_code\_reviewer.py
+```bash
 
-# │
+docker compose down -v
 
-# ├── api.py
+```
 
-# ├── code\_reviewer.py
 
-# ├── rag.py
 
-# ├── review\_schema.py
+**Note:** The Docker Compose configuration uses Docker Desktop host networking for local development. The current networking setup is intended for local development, not direct production deployment.
 
-# ├── ollama\_config.py
 
-# │
 
-# ├── evaluate\_rules.py
+## Automated Testing
 
-# ├── evaluation\_dataset.json
 
-# ├── test\_embeddings.py
 
-# │
+The project uses Pytest for automated testing.
 
-# ├── requirements.txt
 
-# ├── Dockerfile
 
-# ├── compose.yaml
+The test suite covers:
 
-# ├── .dockerignore
 
-# └── .gitignore
 
-# ```
+\- Division-by-zero detection.
 
-# 
+\- Normal division scenarios.
 
-# \## Future Improvements
+\- Missing standard I/O header detection.
 
-# 
+\- Valid header handling.
 
-# \- Expand static analysis using language-aware parsing and more comprehensive checks.
+\- Pydantic schema validation.
 
-# \- Improve retrieval relevance using similarity thresholds and retrieval evaluation.
+\- Invalid severity rejection.
 
-# \- Develop a larger LLM evaluation dataset.
+\- Empty issue-list handling.
 
-# \- Introduce code-quality scoring and severity-based prioritization.
+\- Document chunking.
 
-# \- Add support for multiple programming languages.
+\- API health checks.
 
-# \- Integrate additional automated analysis tools.
+\- Successful API request handling using mocked analysis.
 
-# \- Explore agent-based workflows and tool calling.
+\- Request validation.
 
-# \- Extend CI/CD with automated deployment.
+\- API error handling.
 
-# 
 
-# \## Author
 
-# 
+Run the test suite:
 
-# \*\*Amandeep Singh\*\*
 
-# 
 
-# GitHub: \[@amandeepz](https://github.com/amandeepz)
+```powershell
 
-# 
+.\\.venv\\Scripts\\python.exe -m pytest -v
 
-# Project Repository: \[AI Code Reviewer](https://github.com/amandeepz/ai-code-reviewer)
+```
+
+
+
+### Rule-Based Evaluation
+
+
+
+A separate evaluation dataset is used to assess the deterministic rule engine against predefined expected findings.
+
+
+
+Run:
+
+
+
+```powershell
+
+.\\.venv\\Scripts\\python.exe evaluate_rules.py
+
+```
+
+
+
+The evaluation script reports:
+
+
+
+\- True Positives
+
+\- False Positives
+
+\- False Negatives
+
+\- True Negatives
+
+\- Precision
+
+\- Recall
+
+\- Accuracy
+
+
+
+The current evaluation dataset contains five manually curated examples and is intended as an initial functional benchmark, not a measure of production accuracy or LLM quality.
+
+
+
+## Continuous Integration
+
+
+
+GitHub Actions automates the project's validation workflow on pushes and pull requests targeting the configured branches.
+
+
+
+The CI workflow performs:
+
+
+
+1\. Repository checkout.
+
+2\. Python environment setup.
+
+3\. Dependency installation.
+
+4\. Python module compilation.
+
+5\. Pytest execution.
+
+6\. Rule-based evaluation.
+
+7\. Docker image build.
+
+
+
+Workflow configuration:
+
+
+
+```text
+
+.github/workflows/ci.yml
+
+```
+
+
+
+[View GitHub Actions Workflows](https://github.com/amandeepz/ai-code-reviewer/actions)
+
+
+
+## Project Structure
+
+
+
+```text
+
+ai-code-reviewer/
+
+│
+
+├── .github/
+
+│   └── workflows/
+
+│       └── ci.yml
+
+│
+
+├── knowledge_base/
+
+│   └── coding_guidelines.md
+
+│
+
+├── tests/
+
+│   ├── test_api.py
+
+│   └── test_code_reviewer.py
+
+│
+
+├── api.py
+
+├── code_reviewer.py
+
+├── rag.py
+
+├── review_schema.py
+
+├── ollama_config.py
+
+│
+
+├── evaluate_rules.py
+
+├── evaluation_dataset.json
+
+├── test_embeddings.py
+
+│
+
+├── requirements.txt
+
+├── Dockerfile
+
+├── compose.yaml
+
+├── .dockerignore
+
+└── .gitignore
+
+```
+
+
+
+## Future Improvements
+
+
+
+\- Expand static analysis using language-aware parsing and more comprehensive checks.
+
+\- Improve retrieval relevance using similarity thresholds and retrieval evaluation.
+
+\- Develop a larger LLM evaluation dataset.
+
+\- Introduce code-quality scoring and severity-based prioritization.
+
+\- Add support for multiple programming languages.
+
+\- Integrate additional automated analysis tools.
+
+\- Explore agent-based workflows and tool calling.
+
+\- Extend CI/CD with automated deployment.
+
+
+
+## Author
+
+
+
+**Amandeep Singh**
+
+
+
+GitHub: [@amandeepz](https://github.com/amandeepz)
+
+
+
+Project Repository: [AI Code Reviewer](https://github.com/amandeepz/ai-code-reviewer)
 
 
 
